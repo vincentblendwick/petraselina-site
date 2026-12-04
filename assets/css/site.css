@@ -99,13 +99,20 @@ h1,h2,h3{font-weight:400;line-height:1.02;text-wrap:balance}
 .small{font-size:16px;color:var(--mute)}
 .muted{color:var(--mute)}
 .stack{display:flex;flex-direction:column;gap:28px}
-.chips{display:flex;flex-wrap:wrap;gap:12px;list-style:none;margin:0;padding:0}
-.chips li{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;background:var(--paper);font-size:clamp(16px,1.4vw,20px);line-height:1.25;box-shadow:0 1px 0 rgba(29,27,25,.04)}
-.chips li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mag);flex:none}
+/* Listen (chips): ruhige Linienliste. Alle Einträge einer Liste gleich breit, gleiche Mindesthöhe,
+   Marker in fester Spalte auf Höhe der ersten Zeile, Text beginnt in jeder Zeile an derselben Stelle.
+   Abstand davor und danach mind. 2 × Zeilenabstand des Fließtexts (18 px × 1,55 = 28 px → 56 px). */
+:root{--lead:clamp(56px,4.5vw,64px)}
+.chips{--cl:1.35;--mk:20px;display:grid;grid-template-columns:minmax(0,1fr);width:min(100%,640px);list-style:none;margin:var(--lead) 0 0;padding:0;border-bottom:1px solid var(--line)}
+.chips li{display:grid;grid-template-columns:var(--mk) minmax(0,1fr);column-gap:20px;align-items:start;align-content:center;min-height:68px;padding:20px 0;border-top:1px solid var(--line);font-size:clamp(16px,1.4vw,20px);line-height:var(--cl);text-wrap:balance}
+.chips li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mag);justify-self:center;margin-top:calc((1em * var(--cl) - 8px) / 2)}
 .chips--icons li::before{display:none}
-.chips--dark li{background:transparent;border:1px solid var(--lineB);color:var(--onB)}
+.chips--dark{border-bottom-color:var(--lineB)}
+.chips--dark li{border-top-color:var(--lineB);color:var(--onB)}
 .chips--dark li::before{background:#F7B37E}
-.chips svg{width:20px;height:20px;flex:none}
+.chips svg{width:20px;height:20px;justify-self:center;margin-top:calc((1em * var(--cl) - 20px) / 2)}
+.chips + *{margin-top:var(--lead)}
+.stack > .chips,.stack > .chips + *{margin-top:calc(var(--lead) - 28px)}
 .index{list-style:none;margin:0;padding:0;counter-reset:n}
 .index li{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:20px;padding:20px 0;border-top:1px solid var(--line);font-size:clamp(18px,1.6vw,22px);line-height:1.35}
 .index li::before{counter-increment:n;content:counter(n,decimal-leading-zero);font-family:var(--serif);font-style:italic;font-size:44px;line-height:1;color:var(--mute)}
@@ -203,12 +210,14 @@ h1,h2,h3{font-weight:400;line-height:1.02;text-wrap:balance}
 
 /* ---------- Energiefeld ---------- */
 .field{position:relative;display:grid;grid-template-columns:minmax(0,360px) 1fr minmax(0,320px);gap:32px;align-items:start}
-.field__fig{position:relative;aspect-ratio:1;width:min(100%,760px);margin:0 auto}
+.field__fig{position:relative;aspect-ratio:1;width:min(100%,760px);margin:0 auto;container-type:inline-size}
 .field__fig .light{inset:20%;opacity:.85}
 .field__fig .ring{position:absolute;border:1.5px solid var(--ink);border-radius:50%}
-.field__fig .tag{position:absolute;background:var(--base);border-radius:999px;padding:7px 15px;font-size:15px;white-space:nowrap;transform:translate(-50%,-50%)}
+.field__fig .tag{position:absolute;background:var(--base);border-radius:999px;padding:.47em 1em;font-size:clamp(12px,3.1cqw,16px);line-height:1.3;white-space:nowrap;transform:translate(-50%,-50%)}
+.field__fig .tag--l{transform:translate(0,-50%)}
+.field__fig .tag--r{transform:translate(-100%,-50%)}
 .field__fig .core{position:absolute;left:50%;top:50%;width:14px;height:14px;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%)}
-@media (max-width:1100px){.field{grid-template-columns:1fr}.field__fig .tag{font-size:13px}}
+@media (max-width:1360px){.field{grid-template-columns:1fr}}
 
 /* ---------- Räume ---------- */
 .rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:stretch}
