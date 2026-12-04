@@ -157,14 +157,13 @@ h1,h2,h3{font-weight:400;line-height:1.02;text-wrap:balance}
 
 /* ---------- Startseite: Angebote ---------- */
 .offers{list-style:none;margin:0;padding:0;border-bottom:1px solid rgba(29,27,25,.35)}
-.offers a{display:grid;grid-template-columns:48px 1fr auto 56px;align-items:center;gap:28px;padding:28px 0;border-top:1px solid rgba(29,27,25,.35);text-decoration:none}
-.offers a>:not(.arr){transition:transform .45s var(--ease)}
+.offers a{display:grid;grid-template-columns:48px 1fr auto 56px;align-items:center;gap:28px;padding:28px 0;border-top:1px solid rgba(29,27,25,.35);text-decoration:none;transition:padding .45s var(--ease)}
 .offers svg.sym{width:40px;height:40px}
 .offers .t{font-size:clamp(30px,3.9vw,56px);line-height:1.04}
 .offers .m{font-size:16px;color:var(--mute);text-align:right}
 .offers .arr{width:56px;height:56px;border:1px solid rgba(29,27,25,.4);border-radius:50%;display:grid;place-items:center;transition:background .3s,color .3s,transform .45s var(--ease)}
 .offers .arr svg{width:20px;height:20px}
-.offers a:hover>:not(.arr){transform:translateX(24px)}
+.offers a:hover{padding-left:24px}
 .offers a:hover .arr{background:var(--blue);color:var(--onB);border-color:var(--blue);transform:rotate(-45deg)}
 @media (max-width:760px){.offers a{grid-template-columns:36px 1fr 44px;gap:16px}.offers .m{grid-column:2/3;grid-row:2;text-align:left;margin-top:-10px}.offers .arr{width:44px;height:44px}.offers svg.sym{width:32px;height:32px}}
 
