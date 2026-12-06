@@ -12,6 +12,15 @@
     if (nav.classList.contains('is-open')) toggle.click();
   }));
 
+  // Hinweisband schließen: Vermerk im localStorage (ohne Storage nur für diese Seite)
+  const hinweis = document.querySelector('.hinweis');
+  const hinweisX = hinweis && hinweis.querySelector('.hinweis__x');
+  if (hinweisX) hinweisX.addEventListener('click', () => {
+    document.documentElement.classList.add('hinweis-zu');
+    try { localStorage.setItem(hinweis.dataset.key, '1'); } catch (e) {}
+    const brand = document.querySelector('.brand'); if (brand) brand.focus();
+  });
+
   // Einblenden beim Erreichen – ohne Verzögerung
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }

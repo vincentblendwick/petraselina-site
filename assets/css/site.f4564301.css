@@ -28,6 +28,20 @@ h1,h2,h3{font-weight:400;line-height:1.02;text-wrap:balance}
 .skip:focus{left:16px}
 :focus-visible{outline:2px solid var(--mag);outline-offset:3px;border-radius:6px}
 
+/* ---------- Hinweisband (Ankündigung über dem Header) ---------- */
+.hinweis{--hx:44px;position:relative;display:flex;align-items:center;min-height:48px;padding:0 calc(var(--pad) + var(--hx)) 0 var(--pad);background:var(--base);border-bottom:1px solid var(--line);font-size:13px;font-weight:500;letter-spacing:.02em;text-transform:uppercase;line-height:1.4}
+.hinweis__link{display:block;padding:14px 0;color:var(--ink);text-decoration:none}
+.hinweis__link span{white-space:nowrap}
+.hinweis__link:hover{text-decoration:underline;text-underline-offset:4px}
+.hinweis__x{display:none;position:absolute;right:calc(var(--pad) - 12px);top:50%;transform:translateY(-50%);width:44px;height:44px;margin:0;padding:0;align-items:center;justify-content:center;background:none;border:0;border-radius:50%;color:var(--ink);font:inherit;font-size:24px;line-height:1;text-transform:none;cursor:pointer}
+.hinweis__x:hover{background:rgba(29,27,25,.06)}
+.hinweis-js .hinweis__x{display:flex}
+.hinweis-zu .hinweis{display:none}
+@media (max-width:640px){.hinweis__link span{display:block}.hinweis__link span+span{margin-top:0}}
+html:not(.hinweis-zu) .hinweis ~ main .hero--home{min-height:calc(100svh - 49px)}
+@media (max-width:640px){html:not(.hinweis-zu) .hinweis ~ main .hero--home{min-height:calc(100svh - 65px)}}
+#termine-2027{scroll-margin-top:96px}
+
 /* ---------- Navigation ---------- */
 .nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px var(--pad);transition:background .3s,box-shadow .3s}
 .nav.is-scrolled{background:rgba(246,243,238,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
