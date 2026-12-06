@@ -348,3 +348,16 @@ br.m{display:none}
 /* ---------- Porträt (Startseite 02, /ueber-mich/) ---------- */
 .portrait picture{display:block;width:100%;height:100%}
 .portrait--wide{aspect-ratio:850/567;max-width:850px;border-radius:28px}
+
+/* Termine: zusammengehörige Reihe (Nummer · Datum · Thema), Haarlinien und Rhythmus wie .chips */
+.termine{--cl:1.3;--nr:36px;display:grid;width:min(100%,720px);list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.termine li{position:relative;display:grid;grid-template-columns:var(--nr) minmax(0,1fr);column-gap:20px;row-gap:6px;align-items:start;padding:28px 0;min-height:112px;border-top:1px solid var(--line);line-height:var(--cl)}
+.termine .nr{grid-row:1/3;display:grid;place-items:center;width:var(--nr);height:var(--nr);border:1px solid var(--mag);border-radius:50%;font-size:15px;font-weight:500;color:var(--mag);font-variant-numeric:tabular-nums;line-height:1}
+.termine .d{font-size:15px;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.termine .th{font-size:clamp(20px,1.7vw,24px);display:flex;flex-direction:column}
+.termine .th span:last-child{font-family:var(--serif);font-style:italic;font-size:1.12em;line-height:1.15}
+@media (min-width:1280px){
+  .termine li{grid-template-columns:var(--nr) 220px minmax(0,1fr);align-items:center;min-height:96px;padding:24px 0}
+  .termine .nr{grid-row:auto}
+  .termine .d{font-size:17px}
+}
