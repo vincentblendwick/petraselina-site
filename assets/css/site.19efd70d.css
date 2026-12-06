@@ -45,7 +45,7 @@ h1,h2,h3{font-weight:400;line-height:1.02;text-wrap:balance}
 @media (max-width:640px){.hinweis__link span{display:block}.hinweis__link span+span{margin-top:0}}
 html:not(.hinweis-zu) .hinweis ~ main .hero--home{min-height:calc(100svh - 49px)}
 @media (max-width:640px){html:not(.hinweis-zu) .hinweis ~ main .hero--home{min-height:calc(100svh - 65px)}}
-#termine-2027{scroll-margin-top:96px}
+.termine-sec{scroll-margin-top:96px}
 
 /* ---------- Navigation ---------- */
 .nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px var(--pad);transition:background .3s,box-shadow .3s}
@@ -377,6 +377,13 @@ br.m{display:none}
 .termine .th span:last-child{font-family:var(--serif);font-style:italic;font-size:1.12em;line-height:1.15}
 .termine .anm{grid-column:2;justify-self:start;margin-top:10px}
 .termine .nr{grid-row:1/4}
+/* Zustände aus der Terminliste (build.py TERMINE, im Browser nachgerechnet): vergangen zurückgenommen, laufend hervorgehoben.
+   .stand hat dieselben Maße wie .btn--sm (Zeilen bleiben gleich hoch). */
+.termine .stand{display:inline-flex;align-items:center;padding:9px 19px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;line-height:1.2;color:var(--mute)}
+.termine .stand--laeuft{border-color:var(--mag);color:var(--mag)}
+.termine li.vorbei .nr{border-color:var(--line);color:var(--mute)}
+.termine li.vorbei .th{color:var(--mute)}
+.termine li.laeuft .nr{background:var(--mag);color:var(--base)}
 @media (min-width:1280px){
   .termine li{grid-template-columns:var(--nr) 220px minmax(0,1fr);align-items:center;min-height:96px;padding:24px 0;row-gap:12px}
   .termine .nr{grid-row:1/3}
