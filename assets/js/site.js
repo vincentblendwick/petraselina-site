@@ -38,7 +38,8 @@
     });
     hero.addEventListener('pointerleave', () => field.forEach(f => f.style.translate = ''));
   }
-  const cycles = [...document.querySelectorAll('.days')].map(d => [d, [...d.querySelectorAll('.day')]]);
+  // während eines Zyklus (data-tag) zeigt das Raster den echten Stand und füllt sich nicht beim Scrollen
+  const cycles = [...document.querySelectorAll('.days:not([data-tag])')].map(d => [d, [...d.querySelectorAll('.day')]]);
 
   // Scroll-gebundene Bewegung: sofort, ohne Nachlauf
   const marquees = [...document.querySelectorAll('.marquee')];

@@ -15,7 +15,7 @@
 <link rel="manifest" href="/site.webmanifest?v=e3f2b2a8">
 <link rel="preload" href="/assets/fonts/instrument-sans.woff2?v=2ee17598" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2?v=5a51946d" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.19efd70d.css">
+<link rel="stylesheet" href="/assets/css/site.ab27c5c4.css">
 <script type="application/json" id="termine-daten">{"merken":true,"mail":"info@petraselina.de","zyklen":[{"start":"2026-12-04","ende":"2026-12-24","reihe":null,"teil":null,"thema":null,"feld":null},{"start":"2027-01-04","ende":"2027-01-24","reihe":"Innere Familie Trilogie","teil":1,"thema":"Das innere Kind","feld":"im Feld der Universellen Liebe"},{"start":"2027-02-04","ende":"2027-02-24","reihe":"Innere Familie Trilogie","teil":2,"thema":"Die innere Frau","feld":"im Feld des Mitgefühls"},{"start":"2027-03-04","ende":"2027-03-24","reihe":"Innere Familie Trilogie","teil":3,"thema":"Der innere Mann","feld":"im Feld der Dankbarkeit"}]}</script>
 <script>(function(){var D=document.documentElement;D.classList.add("hinweis-js");var T;try{T=JSON.parse(document.getElementById("termine-daten").textContent)}catch(e){return}
 var Z=T.zyklen,NB="&nbsp;·",H=(function(){try{var o={};new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Berlin",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});if(o.year&&o.month&&o.day)return o.year+"-"+o.month+"-"+o.day}catch(e){}var n=new Date();return n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2)})();
@@ -24,11 +24,15 @@ function tt(s,k){return'<time datetime="'+s+'">'+(k?kurz(s):lang(s))+"</time>"}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function fnv(s){var b=new TextEncoder().encode(s),h=0x811c9dc5;for(var i=0;i<b.length;i++)h=Math.imul(h^b[i],0x01000193)>>>0;return("00000"+(h&0xffffff).toString(16)).slice(-6)}
 function zu(z){return z.ende<H?"vorbei":z.start<=H?"laeuft":"kommend"}
+function tg(s){return Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10))/864e5}
+function ztag(){var z=Z.filter(function(z){return z.start<=H&&H<=z.ende})[0];return z?{tag:tg(H)-tg(z.start)+1,von:tg(z.ende)-tg(z.start)+1,start:z.start}:null}
 function teile(r){return Z.filter(function(z){return z.reihe===r})}
 function reihe(){var g={};for(var i=0;i<Z.length;i++){var r=Z[i].reihe;if(!r||g[r])continue;g[r]=1;var t=teile(r);if(t.some(function(z){return z.ende>=H}))return t}return null}
 function band(){var t=reihe();if(!t)return null;var y=t[0].start.slice(0,4),a,b,l=t.filter(function(z){return zu(z)=="laeuft"})[0],n=t.filter(function(z){return z.start>H})[0];
 if(H<t[0].start){a="Neu: Termine "+y+" —";b=t[0].reihe+", ab "+kurz(t[0].start)}else if(l){a="Jetzt: Teil "+l.teil+" —";b=l.thema+", bis "+kurz(l.ende)}else{a="Nächster Zyklus: "+kurz(n.start)+" —";b=n.thema}
-var ziel="/vertiefungsraum/#termine-"+y;return{a:a,b:b,ziel:ziel,key:"hinweis-termine-"+y+"-"+fnv(a+" "+b+ziel)}}
+var ziel="/vertiefungsraum/#termine-"+y;return{a:a,b:b,ziel:ziel,key:"hinweis-termine-"+y+"-"+fnv(a+" "+b+ziel+(ZT?" "+ZT.start:""))}}
+function kreise(n,v){var o="";for(var i=1;i<=v;i++){var c=[i<n?"war":i==n?"heute":"",i%7==0?"woche":""].filter(Boolean).join(" ");o+=c?'<span class="'+c+'"></span>':"<span></span>"}return o}
+function tagh(t){return'<span class="hinweis__zahl">Tag '+t.tag+" von "+t.von+'</span><span class="kreise" aria-hidden="true">'+kreise(t.tag,t.von)+"</span>"}
 function zt(){var o=[],n=null,lz=Z.filter(function(z){return z.start<=H&&H<=z.ende});
 if(lz.length)o.push((lz.length==1?"Aktueller Zyklus ":"Aktuelle Zyklen ")+lz.map(function(z){return'<span class="nw">'+tt(z.start,z.start.slice(0,4)==z.ende.slice(0,4))+" – "+tt(z.ende)+"</span>"}).join(NB+" "));
 Z.forEach(function(z){if(z.start>H&&(!n||z.start<n))n=z.start});if(n)o.push('Nächster Zyklus: <span class="nw">ab '+tt(n)+"</span>");return o}
@@ -36,15 +40,17 @@ function anm(z){var v=kurz(z.start)+"–"+lang(z.ende),s=encodeURIComponent("Anm
 return'<a class="btn btn--sm anm" href="mailto:'+T.mail+"?subject="+s+'" aria-label="Per Mail anmelden: '+esc(z.thema)+", "+v+'">Per Mail anmelden</a>'}
 function zeile(z){var s=zu(z),slot=s=="kommend"?anm(z):'<span class="anm stand'+(s=="laeuft"?" stand--laeuft":"")+'">'+(s=="laeuft"?"läuft":"abgeschlossen")+"</span>";
 return"<li"+(s=="kommend"?"":' class="'+s+'"')+'><span class="nr">'+z.teil+'</span><span class="d">'+tt(z.start)+'<span class="bis"> – </span>'+tt(z.ende)+'</span><span class="th"><span>'+esc(z.thema)+"</span> <span>"+esc(z.feld)+"</span></span>"+slot+"</li>"}
-var B=band();if(!B)D.classList.add("hinweis-zu");else if(T.merken){try{if(localStorage.getItem(B.key))D.classList.add("hinweis-zu")}catch(e){}}
-window.PS={tag:H,
-band:function(s){var a=s.parentNode;s.remove();if(!B){a.remove();return}var l=a.querySelector(".hinweis__link");l.innerHTML="<span>"+esc(B.a)+"</span> <span>"+esc(B.b)+"</span>";l.setAttribute("href",B.ziel);if(T.merken)a.setAttribute("data-key",B.key)},
+var ZT=ztag(),B=band();if(!B)D.classList.add("hinweis-zu");else if(T.merken){try{if(localStorage.getItem(B.key))D.classList.add("hinweis-zu")}catch(e){}}
+window.PS={tag:H,zyklus:ZT,
+band:function(s){var a=s.parentNode;s.remove();if(!B){a.remove();return}var l=a.querySelector(".hinweis__link");l.innerHTML="<span>"+esc(B.a)+"</span> <span>"+esc(B.b)+"</span>";l.setAttribute("href",B.ziel);if(T.merken)a.setAttribute("data-key",B.key);
+var p=a.querySelector(".hinweis__tag");if(ZT){if(!p){p=document.createElement("p");p.className="hinweis__tag";a.insertBefore(p,l)}p.innerHTML=tagh(ZT)}else if(p)p.remove();a.classList.toggle("hinweis--tag",!!ZT)},
 zeile:function(s){var e=s.parentNode,t=zt();s.remove();e.innerHTML=e.getAttribute("data-zeile")=="br"?t.map(function(x){return'<span class="st">'+x+"</span> <br>"}).join(""):(function(a){return a.map(function(x,i){return'<span class="st">'+x+(i<a.length-1?NB:"")+"</span>"}).join(" ")})(JSON.parse(e.getAttribute("data-fest")).concat(t))},
+raster:function(s){var d=s.previousElementSibling,x=d.children,n=ZT&&ZT.von==x.length?ZT.tag:0;s.remove();if(n)d.setAttribute("data-tag",n);else d.removeAttribute("data-tag");for(var i=0;i<x.length;i++){x[i].classList.toggle("on",i<n);x[i].classList.toggle("heute",i+1==n)}},
 termine:function(s){var o=s.previousElementSibling,t=teile(o.getAttribute("data-reihe"));s.remove();if(!t.some(function(z){return z.ende>=H})){o.closest("section").remove();return}o.innerHTML=t.map(zeile).join("")}}})()</script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt</a>
-<aside class="hinweis" aria-label="Ankündigung" data-key="hinweis-termine-2027-ba5423"><div class="light light--warm" aria-hidden="true"></div><a class="hinweis__link" href="/vertiefungsraum/#termine-2027"><span>Neu: Termine 2027 —</span> <span>Innere Familie Trilogie, ab 04.01.</span></a><button class="hinweis__x" type="button" aria-label="Hinweis schließen"><span aria-hidden="true">×</span></button><script>window.PS&&PS.band(document.currentScript)</script></aside>
+<aside class="hinweis hinweis--tag" aria-label="Ankündigung" data-key="hinweis-termine-2027-a90454"><div class="light light--warm" aria-hidden="true"></div><p class="hinweis__tag"><span class="hinweis__zahl">Tag 3 von 21</span><span class="kreise" aria-hidden="true"><span class="war"></span><span class="war"></span><span class="heute"></span><span></span><span></span><span></span><span class="woche"></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="woche"></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="woche"></span></span></p><a class="hinweis__link" href="/vertiefungsraum/#termine-2027"><span>Neu: Termine 2027 —</span> <span>Innere Familie Trilogie, ab 04.01.</span></a><button class="hinweis__x" type="button" aria-label="Hinweis schließen"><span aria-hidden="true">×</span></button><script>window.PS&&PS.band(document.currentScript)</script></aside>
 <header class="nav">
   <a class="brand" href="/" aria-label="Petra Selina – Startseite"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><circle cx="15" cy="12" r="8"/><path d="M23 12 C23 23 20 28 11 30"/><circle cx="7.48" cy="9.26" r="1.7" fill="currentColor" stroke="none"/><circle cx="16.39" cy="4.12" r="1.7" fill="currentColor" stroke="none"/><circle cx="23.0" cy="12.0" r="1.7" fill="currentColor" stroke="none"/></svg><span>Petra <em>Selina</em></span></a>
   <button class="nav__toggle" aria-expanded="false" aria-controls="menu">Menü</button>
@@ -103,6 +109,6 @@ termine:function(s){var o=s.previousElementSibling,t=teile(o.getAttribute("data-
   <nav aria-label="Rechtliches"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><a href="/agb-und-widerrufsbelehrung/">AGB und Widerrufsbelehrung</a></nav>
   <p class="credit">Gestaltung: <a href="https://vincentblendwick.com/" target="_blank" rel="noopener">vincent &amp; blendwick</a></p>
 </footer>
-<script src="/assets/js/site.js?v=37b597f3" defer></script>
+<script src="/assets/js/site.js?v=e7a0a865" defer></script>
 </body>
 </html>
