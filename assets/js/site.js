@@ -12,12 +12,12 @@
     if (nav.classList.contains('is-open')) toggle.click();
   }));
 
-  // Hinweisband schließen: Vermerk im localStorage (ohne Storage nur für diese Seite)
+  // Hinweisband schließen: nur auf dieser Seite. Vermerk im localStorage nur, wenn der Build data-key setzt (HINWEIS_MERKEN in build.py)
   const hinweis = document.querySelector('.hinweis');
   const hinweisX = hinweis && hinweis.querySelector('.hinweis__x');
   if (hinweisX) hinweisX.addEventListener('click', () => {
     document.documentElement.classList.add('hinweis-zu');
-    try { localStorage.setItem(hinweis.dataset.key, '1'); } catch (e) {}
+    if (hinweis.dataset.key) { try { localStorage.setItem(hinweis.dataset.key, '1'); } catch (e) {} }
     const brand = document.querySelector('.brand'); if (brand) brand.focus();
   });
 

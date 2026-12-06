@@ -29,12 +29,17 @@ h1,h2,h3{font-weight:400;line-height:1.02;text-wrap:balance}
 :focus-visible{outline:2px solid var(--mag);outline-offset:3px;border-radius:6px}
 
 /* ---------- Hinweisband (Ankündigung über dem Header) ---------- */
-.hinweis{--hx:44px;position:relative;display:flex;align-items:center;min-height:48px;padding:0 calc(var(--pad) + var(--hx)) 0 var(--pad);background:var(--base);border-bottom:1px solid var(--line);font-size:13px;font-weight:500;letter-spacing:.02em;text-transform:uppercase;line-height:1.4}
-.hinweis__link{display:block;padding:14px 0;color:var(--ink);text-decoration:none}
+.hinweis{--hx:44px;position:relative;z-index:1;overflow:hidden;isolation:isolate;display:flex;align-items:center;min-height:48px;padding:0 calc(var(--pad) + var(--hx)) 0 var(--pad);background:var(--night) 0 0/150% 100% no-repeat;color:var(--onB);box-shadow:0 10px 24px -12px rgba(1,24,58,.45);font-size:13px;font-weight:500;letter-spacing:.02em;text-transform:uppercase;line-height:1.4}
+.hinweis::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.16;filter:invert(1);pointer-events:none;z-index:-1}
+.hinweis .light{z-index:-2;width:min(34vw,460px);height:130px;left:72%;margin-left:calc(min(34vw,460px) / -2);bottom:-76px;animation:none}
+@media (max-width:640px){.hinweis .light{width:160px;height:120px;margin-left:-80px;left:77%;bottom:-64px}}
+.hinweis__link{display:block;padding:14px 0;color:var(--onB);text-decoration:none}
 .hinweis__link span{white-space:nowrap}
 .hinweis__link:hover{text-decoration:underline;text-underline-offset:4px}
-.hinweis__x{display:none;position:absolute;right:calc(var(--pad) - 12px);top:50%;transform:translateY(-50%);width:44px;height:44px;margin:0;padding:0;align-items:center;justify-content:center;background:none;border:0;border-radius:50%;color:var(--ink);font:inherit;font-size:24px;line-height:1;text-transform:none;cursor:pointer}
-.hinweis__x:hover{background:rgba(29,27,25,.06)}
+.hinweis__link:focus-visible,.hinweis__x:focus-visible{outline:2px solid var(--onB);outline-offset:2px;border-radius:6px}
+.hinweis__x:focus-visible{border-radius:50%}
+.hinweis__x{display:none;position:absolute;right:calc(var(--pad) - 12px);top:50%;transform:translateY(-50%);width:44px;height:44px;margin:0;padding:0;align-items:center;justify-content:center;background:none;border:0;border-radius:50%;color:var(--onB);font:inherit;font-size:24px;line-height:1;text-transform:none;cursor:pointer}
+.hinweis__x:hover{background:rgba(246,243,238,.16)}
 .hinweis-js .hinweis__x{display:flex}
 .hinweis-zu .hinweis{display:none}
 @media (max-width:640px){.hinweis__link span{display:block}.hinweis__link span+span{margin-top:0}}
@@ -379,3 +384,4 @@ br.m{display:none}
   .termine .th{grid-column:3;grid-row:1/3}
   .termine .anm{grid-column:2;grid-row:2;margin-top:0}
 }
+.st{display:inline-block}
